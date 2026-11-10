@@ -175,13 +175,14 @@
 
     if (window.editIconData) {
       const { gridSize: saveGridSize, pixels } = window.editIconData;
+      const pixelData = typeof pixels === "string" ? JSON.parse(pixels) : pixels;
 
       createCanvas(saveGridSize);
 
       const pixelEls = document.querySelectorAll("#pixelCanvas .pixel");
 
       pixelEls.forEach((pixel, index) => {
-        pixel.style.backgroundColor = pixels[index];
+        pixel.style.backgroundColor = pixelData[index];
       });
     }
   });

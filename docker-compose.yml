@@ -1,26 +1,33 @@
-version: "3.9"
-
 services:
   web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
     environment:
       RAILS_ENV: development
-    build: .
+      DATABASE_URL: postgresql://postgres:icot_restore_test@db:5432/graduation_work_production_dlxs
     command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -b 0.0.0.0"
     volumes:
       - .:/app
     ports:
       - "3000:3000"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
-    image: postgres:15
+    image: postgres:18
     environment:
-      POSTGRES_USER: root
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: app_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: icot_restore_test
+      POSTGRES_DB: graduation_work_production_dlxs
     volumes:
-      - db-data:/var/lib/mysql
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d graduation_work_production_dlxs"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   db-data:

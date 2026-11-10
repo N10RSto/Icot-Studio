@@ -9,9 +9,15 @@
             <%= current_user.name %>
           </span>
 
-          <%= link_to "マイページ",
-              mypage_path,
-              class: "btn btn-outline-light btn-sm me-2" %>
+          <% if current_page?(mypage_path) %>
+            <%= link_to "戻る",
+                root_path,
+                class: "btn btn-outline-light btn-sm me-2" %>
+          <% else %>
+            <%= link_to "マイページ",
+                mypage_path,
+                class: "btn btn-outline-light btn-sm me-2" %>
+          <% end %>
 
           <%= button_to "ログアウト",
               logout_path,

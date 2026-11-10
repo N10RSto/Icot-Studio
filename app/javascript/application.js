@@ -91,7 +91,11 @@ document.addEventListener("turbo:load", () => {
     console.log("保存ボタン押されました");
     popup.style.display ="flex";
 
+    console.log("isLoggedIn:", isLoggedIn);
+
     if (isLoggedIn) {
+      console.log("ログイン判定を通過しました");
+
       const imageData = exportPixelCanvas();
 
       console.log("gridSize:", gridSize);
@@ -99,6 +103,8 @@ document.addEventListener("turbo:load", () => {
       console.log("imageData:", imageData);
 
       await saveToMyPage(imageData);
+    } else {
+      console.log("ログインしていないと判定されました");
     }
   });
 
@@ -121,15 +127,24 @@ document.addEventListener("turbo:load", () => {
   }
 
   if (window.editIconData) {
+    console.log("再編集処理開始");
+
     const { gridSize } = window.editIconData;
     const pixels = JSON.parse(window.editIconData.pixels);
+
+    console.log("ピクセル数:", pixels.length);
 
     createCanvas(gridSize);
 
     const pixelEls = document.querySelectorAll("#pixelCanvas .pixel");
+
+    console.log("生成されたマス数:", pixelEls.length);
+
     pixelEls.forEach((pixel, index) => {
       pixel.style.backgroundColor = pixels[index];
     });
+
+    console.log("再編集処理終了");
   }
 });
 
